@@ -1,0 +1,323 @@
+{
+  "random_reviews": {
+    "baseline": {
+      "n": 2000,
+      "correct": 1838,
+      "false_positive": 22,
+      "false_negative": 140
+    },
+    "qwen": {
+      "n": 2000,
+      "correct": 1905,
+      "false_positive": 82,
+      "false_negative": 13
+    },
+    "low": {
+      "n": 2000,
+      "correct": 1946,
+      "false_positive": 28,
+      "false_negative": 26
+    },
+    "max": {
+      "n": 2000,
+      "correct": 1945,
+      "false_positive": 27,
+      "false_negative": 28
+    }
+  },
+  "low_to_max": {
+    "all": {
+      "n": 2000,
+      "before": 1946,
+      "after": 1945,
+      "fixed": 3,
+      "broken": 4,
+      "net": -1,
+      "both_wrong": 51
+    },
+    "positive": {
+      "n": 1000,
+      "before": 974,
+      "after": 972,
+      "fixed": 0,
+      "broken": 2,
+      "net": -2,
+      "both_wrong": 26
+    },
+    "negative": {
+      "n": 1000,
+      "before": 972,
+      "after": 973,
+      "fixed": 3,
+      "broken": 2,
+      "net": 1,
+      "both_wrong": 25
+    }
+  },
+  "qwen_to_max": {
+    "all": {
+      "n": 2000,
+      "before": 1905,
+      "after": 1945,
+      "fixed": 59,
+      "broken": 19,
+      "net": 40,
+      "both_wrong": 36
+    },
+    "positive": {
+      "n": 1000,
+      "before": 987,
+      "after": 972,
+      "fixed": 2,
+      "broken": 17,
+      "net": -15,
+      "both_wrong": 11
+    },
+    "negative": {
+      "n": 1000,
+      "before": 918,
+      "after": 973,
+      "fixed": 57,
+      "broken": 2,
+      "net": 55,
+      "both_wrong": 25
+    }
+  },
+  "usage": {
+    "low": {
+      "requests": 2000,
+      "completed": 2000,
+      "timeouts": 0,
+      "cap": 512,
+      "input": 677259,
+      "output": 10974,
+      "reasoning": 866,
+      "estimate_usd": "5.951786",
+      "uncertain_cap_usd": "0"
+    },
+    "max": {
+      "requests": 2004,
+      "completed": 2000,
+      "timeouts": 4,
+      "cap": 4096,
+      "input": 677259,
+      "output": 115007,
+      "reasoning": 101007,
+      "estimate_usd": "10.113106",
+      "uncertain_cap_usd": "0.84322"
+    }
+  },
+  "selected_overlap": 6,
+  "selected_prompts": {
+    "baseline": {
+      "n": 150,
+      "before": 100,
+      "after": 116,
+      "fixed": 18,
+      "broken": 2,
+      "net": 16,
+      "both_wrong": 32
+    },
+    "qwen": {
+      "n": 150,
+      "before": 135,
+      "after": 130,
+      "fixed": 1,
+      "broken": 6,
+      "net": -5,
+      "both_wrong": 14
+    },
+    "low": {
+      "n": 150,
+      "before": 133,
+      "after": 134,
+      "fixed": 2,
+      "broken": 1,
+      "net": 1,
+      "both_wrong": 15
+    },
+    "max": {
+      "n": 150,
+      "before": 134,
+      "after": 134,
+      "fixed": 0,
+      "broken": 0,
+      "net": 0,
+      "both_wrong": 16
+    }
+  },
+  "corpus_baseline_to_qwen": {
+    "0": {
+      "n": 25000,
+      "before": 24396,
+      "after": 22924,
+      "fixed": 53,
+      "broken": 1525,
+      "net": -1472,
+      "both_wrong": 551
+    },
+    "1": {
+      "n": 25000,
+      "before": 21662,
+      "after": 24669,
+      "fixed": 3013,
+      "broken": 6,
+      "net": 3007,
+      "both_wrong": 325
+    }
+  },
+  "sql": {
+    "standard": {
+      "baseline": {
+        "n": 44,
+        "before": 24,
+        "after": 35,
+        "fixed": 11,
+        "broken": 0,
+        "net": 11,
+        "both_wrong": 9
+      },
+      "qwen": {
+        "n": 44,
+        "before": 37,
+        "after": 40,
+        "fixed": 3,
+        "broken": 0,
+        "net": 3,
+        "both_wrong": 4
+      },
+      "low": {
+        "n": 44,
+        "before": 44,
+        "after": 44,
+        "fixed": 0,
+        "broken": 0,
+        "net": 0,
+        "both_wrong": 0
+      },
+      "max": {
+        "n": 44,
+        "before": 44,
+        "after": 44,
+        "fixed": 0,
+        "broken": 0,
+        "net": 0,
+        "both_wrong": 0
+      }
+    },
+    "boundary": {
+      "baseline": {
+        "n": 12,
+        "before": 11,
+        "after": 11,
+        "fixed": 0,
+        "broken": 0,
+        "net": 0,
+        "both_wrong": 1
+      },
+      "qwen": {
+        "n": 12,
+        "before": 12,
+        "after": 12,
+        "fixed": 0,
+        "broken": 0,
+        "net": 0,
+        "both_wrong": 0
+      },
+      "low": {
+        "n": 12,
+        "before": 12,
+        "after": 12,
+        "fixed": 0,
+        "broken": 0,
+        "net": 0,
+        "both_wrong": 0
+      },
+      "max": {
+        "n": 12,
+        "before": 12,
+        "after": 12,
+        "fixed": 0,
+        "broken": 0,
+        "net": 0,
+        "both_wrong": 0
+      }
+    },
+    "fault": {
+      "baseline": {
+        "n": 6,
+        "before": 0,
+        "after": 6,
+        "fixed": 6,
+        "broken": 0,
+        "net": 6,
+        "both_wrong": 0
+      },
+      "qwen": {
+        "n": 6,
+        "before": 0,
+        "after": 6,
+        "fixed": 6,
+        "broken": 0,
+        "net": 6,
+        "both_wrong": 0
+      },
+      "low": {
+        "n": 6,
+        "before": 0,
+        "after": 6,
+        "fixed": 6,
+        "broken": 0,
+        "net": 6,
+        "both_wrong": 0
+      },
+      "max": {
+        "n": 6,
+        "before": 0,
+        "after": 6,
+        "fixed": 6,
+        "broken": 0,
+        "net": 6,
+        "both_wrong": 0
+      }
+    }
+  },
+  "product_candidates": {
+    "vl_first": {
+      "planned": 100,
+      "valid": 100,
+      "candidate_matches": 100,
+      "both_descriptions": 50
+    },
+    "vl_final": {
+      "planned": 100,
+      "valid": 100,
+      "candidate_matches": 100,
+      "both_descriptions": 50
+    },
+    "qwen_first": {
+      "planned": 100,
+      "valid": 89,
+      "candidate_matches": 89,
+      "both_descriptions": 39
+    },
+    "qwen_final": {
+      "planned": 100,
+      "valid": 99,
+      "candidate_matches": 99,
+      "both_descriptions": 49
+    },
+    "low": {
+      "planned": 100,
+      "valid": 100,
+      "candidate_matches": 100,
+      "both_descriptions": 50
+    },
+    "max": {
+      "planned": 100,
+      "valid": 100,
+      "candidate_matches": 100,
+      "both_descriptions": 50
+    }
+  }
+}

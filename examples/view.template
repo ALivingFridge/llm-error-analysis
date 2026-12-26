@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>LLM Error Analysis · Paired reviews</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:5vh 5%;font:16px/1.65 system-ui;color:#162f42;background:#f7f8f6}h1{font-size:clamp(31px,5vw,54px);letter-spacing:-.045em;line-height:1.1;margin:18px 0}small{letter-spacing:.06em;color:#106955;font-weight:bold}
+select,button{font:inherit;border:1px solid #829792;padding:7px 12px;border-radius:7px;background:white;color:inherit}button{cursor:pointer}
+section{padding:15px 0;border-top:1px solid #cbd7d3}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}td,th{padding:12px 6px;border-bottom:1px solid #ccd7d4}th:first-child,td:first-child{text-align:left}td:nth-child(4){color:#09674c}td:nth-child(5){color:#9a3924}
+#story{font-size:20px;font-weight:600}aside{color:#516367;font-size:14px}.box{overflow:auto}
+@media(max-width:580px){table{font-size:12px}td,th{padding:10px 3px}select,button{font-size:14px;padding:6px}header{gap:6px}}
+</style><small>LLM ERROR ANALYSIS　/　2,000 REVIEWS</small>
+<h1>Which errors changed?</h1><p>每次切换都使用相同的 2,000 条影评。绿色列为改对，红色列为改错。按官方标签分组查看净变化。</p>
+<header><select id="a" aria-label="Before"></select><button id="swap" aria-label="Swap directions">⇄</button><select id="b" aria-label="After"></select></header>
+<section aria-live="polite"><div id="story"></div><div class="box"><table><thead><tr><th>Group</th><th>Before</th><th>After</th><th>Fixed</th><th>Broken</th><th>Net</th></tr></thead><tbody id="cells"></tbody></table></div>
+<p>Before and After count correct predictions. Each sentiment has 1,000 reviews. Net = Fixed − Broken.</p></section>
+<section><small>RECORDED USAGE　/　LOW → MAX</small><p>866 → 101,007 reasoning tokens. The output caps also changed from 512 to 4,096. Four Max timeouts were retried.</p>
+<aside>两档输出上限不同，不能把全部差异归因于推理量。数据只覆盖这一批影评。This page compares stored predictions offline. No live model calls.</aside></section>
+<script>
+const results=__RESULTS__;
+const names={baseline:'GPT-OSS',qwen:'Qwen4',low:'Astra Low',max:'Astra Max'};
+const a=document.querySelector('#a'),b=document.querySelector('#b');
+for(const s of [a,b]) for(const [k,v] of Object.entries(names))s.add(new Option(v,k));
+a.value='qwen';b.value='max';
+function draw(){
+const d=results[a.value+'-'+b.value];
+document.querySelector('#story').textContent=names[a.value]+' → '+names[b.value]+'   ·   '+d.all.fixed+' fixed, '+d.all.broken+' broken';
+document.querySelector('#cells').innerHTML=Object.entries(d).map(([k,r])=>'<tr><td>'+k+'</td>'+['before','after','fixed','broken','net'].map(c=>'<td>'+(c==='net'&&r[c]>0?'+':'')+r[c]+'</td>').join('')+'</tr>').join('');
+}
+for(const s of [a,b])s.onchange=()=>{if(a.value===b.value)(s===a?b:a).value=Object.keys(names).find(k=>k!==s.value);draw()};
+document.querySelector('#swap').onclick=()=>{[a.value,b.value]=[b.value,a.value];draw()};draw();
+</script></html>
